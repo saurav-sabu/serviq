@@ -1,0 +1,10 @@
+fastapi[standard]
+langgraph
+langchain
+langchain-core
+langchain-community
+langchain-aws
+pinecone
+nemoguardrails
+langsmith
+langgraph-checkpoint-postgres
