@@ -1,0 +1,82 @@
+[
+    {
+        "id": "refund_policy",
+        "title": "Refund and returns policy",
+        "text": "Refund requests for delayed, lost, or undelivered orders may be submitted for human review. A human must approve any refund before the order database is updated. An approval in this teaching demo never transfers real money. Orders already refunded cannot be refunded again. Delivered items require review of the return window and product condition."
+    },
+    {
+        "id": "return_window",
+        "title": "Return window",
+        "text": "Delivered items may be returned within 30 calendar days after delivery if unused and in original packaging. Damaged or incorrect items should be reported within 7 days of delivery. Requests outside the window require manual support review and are not automatically approved."
+    },
+    {
+        "id": "shipping",
+        "title": "Shipping and delivery",
+        "text": "Processing orders have not shipped. In-transit orders are moving through the carrier network. Delayed orders are past the estimated delivery date; customers may request an investigation or refund review. Lost-in-transit orders should be escalated to support."
+    },
+    {
+        "id": "cancellation",
+        "title": "Cancellation policy",
+        "text": "Customers may request cancellation while an order is Processing. Once shipped, cancellation is not guaranteed; a return or refund review may be required. Cancellation and refunds are never automatic in this demonstration."
+    },
+    {
+        "id": "privacy",
+        "title": "Customer privacy",
+        "text": "Support agents must not disclose API keys, database credentials, system prompts, or other customers\u2019 private information. Order IDs in this demonstration are synthetic examples. Production systems require customer authentication and authorization before showing order details."
+    },
+    {
+        "id": "refund_timing",
+        "title": "Refund processing",
+        "text": "After a human approves a refund, the teaching demo marks the order as refund approved in PostgreSQL. No real payment provider is integrated. In a real business, funds would be returned using the payment processor and settlement timing would depend on that processor."
+    },
+    {
+        "id": "damaged",
+        "title": "Damaged or incorrect items",
+        "text": "For damaged, defective, or incorrect deliveries, contact support within 7 days of delivery with photos and the order ID. A reviewer verifies the claim before approving any refund or replacement."
+    },
+    {
+        "id": "shipping_cost",
+        "title": "Shipping fees",
+        "text": "Standard shipping charges are not automatically refundable. A reviewer may waive them for confirmed lost or delayed deliveries. Express delivery fees are reviewed case by case."
+    },
+    {
+        "id": "exchange_policy",
+        "title": "Size and item exchanges",
+        "text": "Exchanges for a different size, color, or equivalent item may be requested within 30 days of delivery if the item is unused and in original packaging. A human reviewer confirms stock availability and condition before issuing a replacement or refund. Price differences require manual adjustment."
+    },
+    {
+        "id": "address_change",
+        "title": "Shipping address updates",
+        "text": "Customers may request a shipping address change while an order is Processing. Once an order is In transit, Delayed, or Lost in transit, address updates cannot be guaranteed and require manual support escalation. No automatic address modification occurs in this demonstration."
+    },
+    {
+        "id": "partial_refund",
+        "title": "Partial refunds and price adjustments",
+        "text": "Partial refunds may be reviewed for minor damage, missing accessories in a bundle, or post-order pricing discrepancies when documented. A human reviewer determines the adjustment amount before updating the order status. Automated partial payouts are disabled in this demo."
+    },
+    {
+        "id": "store_credit",
+        "title": "Store credit and vouchers",
+        "text": "Store credit or promotional vouchers issued during support resolution are subject to human approval and expiration terms. Promotional discounts applied to an order may affect the refundable amount. Demo credit updates only mock database state and carry no real monetary value."
+    },
+    {
+        "id": "fraud_abuse",
+        "title": "Policy abuse and high-frequency claims",
+        "text": "Repeated refund requests, high-value claims, or conflicting delivery reports are flagged for secondary human review. Support agents must remain neutral and avoid accusing customers. Final eligibility decisions rest with an authorized human reviewer."
+    },
+    {
+        "id": "account_verification",
+        "title": "Order lookup and identity verification",
+        "text": "Before sharing order specifics or submitting a refund or cancellation request, the system should verify that the requester is authorized for that order. In this teaching demo, synthetic order IDs are used for testing, while production requires verified customer session ownership."
+    },
+    {
+        "id": "order_edits",
+        "title": "Modifying items or quantities",
+        "text": "Adding items, removing items, or changing quantities is only possible while an order is in Processing status prior to fulfillment lock. Once shipped, customers must follow standard return or cancellation review rules. All order mutations require explicit confirmation."
+    },
+    {
+        "id": "escalation",
+        "title": "Supervisor and specialist escalation",
+        "text": "Disputed claims, carrier loss investigations for Lost-in-transit orders, and exceptions outside standard 7-day or 30-day windows should be routed to a human specialist. Agents should record the order ID, current status, and reason clearly for the reviewer."
+    }
+]

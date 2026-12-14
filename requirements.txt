@@ -8,3 +8,4 @@ pinecone
 nemoguardrails
 langsmith
 langgraph-checkpoint-postgres
+sqlalchemy

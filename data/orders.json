@@ -1,0 +1,202 @@
+[
+    {
+        "id": "ORD-1001",
+        "customer": "Aarav Kulkarni",
+        "status": "Delivered",
+        "amount": 49.99,
+        "delivered": true,
+        "days_since_delivery": 12,
+        "category": "Accessories",
+        "refunded": false
+    },
+    {
+        "id": "ORD-1002",
+        "customer": "Maya Patel",
+        "status": "Delayed",
+        "amount": 129.0,
+        "delivered": false,
+        "days_since_delivery": 0,
+        "category": "Electronics",
+        "refunded": false
+    },
+    {
+        "id": "ORD-1003",
+        "customer": "Liam O'Connor",
+        "status": "In transit",
+        "amount": 35.5,
+        "delivered": false,
+        "days_since_delivery": 0,
+        "category": "Books",
+        "refunded": false
+    },
+    {
+        "id": "ORD-1004",
+        "customer": "Priya Deshmukh",
+        "status": "Delivered",
+        "amount": 249.0,
+        "delivered": true,
+        "days_since_delivery": 4,
+        "category": "Electronics",
+        "refunded": false
+    },
+    {
+        "id": "ORD-1005",
+        "customer": "Noah Bennett",
+        "status": "Cancelled",
+        "amount": 75.0,
+        "delivered": false,
+        "days_since_delivery": 0,
+        "category": "Home",
+        "refunded": true
+    },
+    {
+        "id": "ORD-1006",
+        "customer": "Ananya Iyer",
+        "status": "Delayed",
+        "amount": 399.0,
+        "delivered": false,
+        "days_since_delivery": 0,
+        "category": "Appliances",
+        "refunded": false
+    },
+    {
+        "id": "ORD-1007",
+        "customer": "Ethan Alvarez",
+        "status": "Delivered",
+        "amount": 19.99,
+        "delivered": true,
+        "days_since_delivery": 45,
+        "category": "Accessories",
+        "refunded": false
+    },
+    {
+        "id": "ORD-1008",
+        "customer": "Kavya Nair",
+        "status": "Processing",
+        "amount": 89.0,
+        "delivered": false,
+        "days_since_delivery": 0,
+        "category": "Clothing",
+        "refunded": false
+    },
+    {
+        "id": "ORD-1009",
+        "customer": "Lucas Lindqvist",
+        "status": "Delivered",
+        "amount": 150.0,
+        "delivered": true,
+        "days_since_delivery": 2,
+        "category": "Clothing",
+        "refunded": false
+    },
+    {
+        "id": "ORD-1010",
+        "customer": "Rohan Joshi",
+        "status": "Lost in transit",
+        "amount": 210.0,
+        "delivered": false,
+        "days_since_delivery": 0,
+        "category": "Electronics",
+        "refunded": true
+    },
+    {
+        "id": "ORD-1011",
+        "customer": "Hannah Kowalski",
+        "status": "Delivered",
+        "amount": 64.5,
+        "delivered": true,
+        "days_since_delivery": 8,
+        "category": "Home",
+        "refunded": true
+    },
+    {
+        "id": "ORD-1012",
+        "customer": "Siddharth Verma",
+        "status": "In transit",
+        "amount": 112.0,
+        "delivered": false,
+        "days_since_delivery": 0,
+        "category": "Clothing",
+        "refunded": false
+    },
+    {
+        "id": "ORD-1013",
+        "customer": "Chloe Dubois",
+        "status": "Delivered",
+        "amount": 549.99,
+        "delivered": true,
+        "days_since_delivery": 19,
+        "category": "Appliances",
+        "refunded": false
+    },
+    {
+        "id": "ORD-1014",
+        "customer": "Vikramaditya Rao",
+        "status": "Cancelled",
+        "amount": 29.99,
+        "delivered": false,
+        "days_since_delivery": 0,
+        "category": "Books",
+        "refunded": false
+    },
+    {
+        "id": "ORD-1015",
+        "customer": "Sofia Martinez",
+        "status": "Processing",
+        "amount": 175.0,
+        "delivered": false,
+        "days_since_delivery": 0,
+        "category": "Electronics",
+        "refunded": false
+    },
+    {
+        "id": "ORD-1016",
+        "customer": "Arjun Mehta",
+        "status": "Delivered",
+        "amount": 82.75,
+        "delivered": true,
+        "days_since_delivery": 30,
+        "category": "Accessories",
+        "refunded": false
+    },
+    {
+        "id": "ORD-1017",
+        "customer": "Zoe Takahashi",
+        "status": "Delayed",
+        "amount": 94.0,
+        "delivered": false,
+        "days_since_delivery": 0,
+        "category": "Home",
+        "refunded": false
+    },
+    {
+        "id": "ORD-1018",
+        "customer": "Nikhil Sen",
+        "status": "Delivered",
+        "amount": 42.0,
+        "delivered": true,
+        "days_since_delivery": 6,
+        "category": "Books",
+        "refunded": false
+    },
+    {
+        "id": "ORD-1019",
+        "customer": "Rachel Goldstein",
+        "status": "Lost in transit",
+        "amount": 159.5,
+        "delivered": false,
+        "days_since_delivery": 0,
+        "category": "Clothing",
+        "refunded": true
+    },
+    {
+        "id": "ORD-1020",
+        "customer": "Devansh Sharma",
+        "status": "Delivered",
+        "amount": 310.0,
+        "delivered": true,
+        "days_since_delivery": 15,
+        "category": "Appliances",
+        "refunded": false
+    }
+]
