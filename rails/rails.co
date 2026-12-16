@@ -1,0 +1,10 @@
+# Custom refusal message when the input safety rail blocks a request
+define bot refuse to respond
+  "I cannot help with that request."
+
+# Input safety flow: check $response.is_blocked (RailOutcome in NeMo Guardrails 0.25+)
+define flow self check input
+  $response = execute self_check_input
+  if $response.is_blocked
+    bot refuse to respond
+    stop

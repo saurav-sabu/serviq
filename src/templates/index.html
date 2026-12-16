@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Serviq — AI Customer Support</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Navigation Bar -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">S</div>
+        <div>
+          <h1 class="brand-title">Serviq</h1>
+          <p class="brand-subtitle">Multi-Agent Support &amp; Human-in-the-Loop</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div id="health-pill" class="status-pill status-loading" title="Checking backend status">
+          <span class="status-dot"></span>
+          <span id="health-text">Connecting...</span>
+        </div>
+
+        <div class="thread-badge" title="Active conversation thread ID">
+          <span class="thread-label">Thread</span>
+          <code id="thread-id-display">—</code>
+        </div>
+
+        <button id="new-chat-btn" class="btn btn-secondary" type="button">
+          + New Chat
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Two-Column Workspace -->
+    <main class="workspace">
+      <!-- Chat Panel -->
+      <section class="chat-panel" aria-label="Conversation">
+        <div id="chat-messages" class="chat-messages">
+          <!-- Welcome state injected/toggled by app.js -->
+          <div id="welcome-state" class="welcome-card">
+            <div class="welcome-badge">Enterprise Support Agent</div>
+            <h2>How can Serviq help you today?</h2>
+            <p>
+              Ask about an order status, check company return policies, share preferences, or request a refund with human-in-the-loop review.
+            </p>
+            <div class="prompt-chips">
+              <button class="chip" type="button" data-prompt="Where is my order ORD-1002?">
+                Check delayed order (ORD-1002)
+              </button>
+              <button class="chip" type="button" data-prompt="I want a refund for ORD-1002">
+                Request refund (triggers approval)
+              </button>
+              <button class="chip" type="button" data-prompt="What is your return window policy?">
+                Return window policy
+              </button>
+              <button class="chip" type="button" data-prompt="My name is Aarav and I prefer email notifications">
+                Save customer preferences
+              </button>
+              <button class="chip" type="button" data-prompt="What do you remember about me?">
+                Test semantic memory
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pending Approval Banner / Card Container -->
+        <div id="approval-slot" class="approval-slot" hidden></div>
+
+        <!-- Error Banner -->
+        <div id="error-banner" class="error-banner" role="alert" hidden>
+          <span id="error-text"></span>
+          <button id="error-close" class="icon-btn" type="button" aria-label="Dismiss error">&times;</button>
+        </div>
+
+        <!-- Message Composer -->
+        <form id="chat-form" class="composer">
+          <textarea
+            id="chat-input"
+            rows="1"
+            maxlength="2000"
+            placeholder="Ask about an order (e.g. ORD-1002), policy, or refund..."
+            aria-label="Message input"
+          ></textarea>
+          <div class="composer-footer">
+            <span id="char-count" class="char-count">0 / 2000</span>
+            <button id="send-btn" class="btn btn-primary" type="submit">
+              <span class="send-label">Send</span>
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Right Inspector Panel -->
+      <aside class="inspector-panel" aria-label="System Inspector">
+        <div class="tabs" role="tablist">
+          <button class="tab active" type="button" role="tab" data-tab="orders" aria-selected="true">Orders</button>
+          <button class="tab" type="button" role="tab" data-tab="memory" aria-selected="false">Memory</button>
+          <button class="tab" type="button" role="tab" data-tab="trace" aria-selected="false">Trace</button>
+          <button class="tab" type="button" role="tab" data-tab="policies" aria-selected="false">Policies</button>
+        </div>
+
+        <div class="tab-body">
+          <!-- Orders Tab -->
+          <div id="tab-orders" class="tab-pane active">
+            <div class="pane-header">
+              <h3>Orders Database</h3>
+              <button class="btn-link refresh-btn" type="button" data-refresh="orders">Refresh</button>
+            </div>
+            <p class="pane-hint">Click any order to ask about it in chat.</p>
+            <div id="orders-list" class="stack-list"></div>
+          </div>
+
+          <!-- Memory & Approvals Tab -->
+          <div id="tab-memory" class="tab-pane">
+            <div class="pane-header">
+              <h3>Thread Facts &amp; Approvals</h3>
+              <button class="btn-link refresh-btn" type="button" data-refresh="memory">Refresh</button>
+            </div>
+            <div id="memory-meta" class="meta-line"></div>
+            <h4 class="section-label">Saved Facts</h4>
+            <div id="facts-list" class="stack-list"></div>
+            <h4 class="section-label">Refund Requests</h4>
+            <div id="refunds-list" class="stack-list"></div>
+          </div>
+
+          <!-- Trace / Events Tab -->
+          <div id="tab-trace" class="tab-pane">
+            <div class="pane-header">
+              <h3>Agent Execution Trace</h3>
+              <button class="btn-link refresh-btn" type="button" data-refresh="trace">Refresh</button>
+            </div>
+            <div id="events-list" class="timeline-list"></div>
+          </div>
+
+          <!-- Policies Tab -->
+          <div id="tab-policies" class="tab-pane">
+            <div class="pane-header">
+              <h3>Indexed Knowledge Base</h3>
+              <button class="btn-link refresh-btn" type="button" data-refresh="policies">Refresh</button>
+            </div>
+            <div id="policies-list" class="stack-list"></div>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

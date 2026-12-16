@@ -152,6 +152,21 @@ def event(thread: str, kind: str, detail: object) -> None:
         s.add(Event(thread_id=thread, kind=kind, detail=detail_json))
 
 
+def events(thread_id: str) -> list[dict]:
+    with get_session() as s:
+        rows = s.scalars(
+            select(Event).where(Event.thread_id == thread_id).order_by(Event.created_at)
+        ).all()
+        return [
+            {
+                "kind": r.kind,
+                "detail": r.detail,
+                "created_at": r.created_at.isoformat() if r.created_at else None,
+            }
+            for r in rows
+        ]
+
+
 def message(thread: str, role: str, content: str) -> None:
     with get_session() as s:
         s.add(Message(thread_id=thread, role=role, content=content))
@@ -175,6 +190,20 @@ def policies() -> list[dict]:
     with get_session() as s:
         docs = s.scalars(select(KnowledgeDocument).order_by(KnowledgeDocument.id)).all()
         return [{"id": d.id, "title": d.title, "body": d.body} for d in docs]
+
+
+def orders() -> list[dict]:
+    with get_session() as s:
+        rows = s.scalars(select(Order).order_by(Order.id)).all()
+        return [
+            {
+                "id": o.id,
+                "status": o.status,
+                "amount": float(o.amount) if o.amount is not None else None,
+                "refunded": o.refunded,
+            }
+            for o in rows
+        ]
 
 
 def get_order(order_id: str) -> dict | None:
@@ -223,6 +252,26 @@ def facts(thread_id: str) -> dict[str, str]:
 
 
 # --- Refund Approval Workflow ---
+
+
+def refund_requests(thread_id: str) -> list[dict]:
+    with get_session() as s:
+        rows = s.scalars(
+            select(RefundRequest)
+            .where(RefundRequest.thread_id == thread_id)
+            .order_by(RefundRequest.created_at.desc())
+        ).all()
+        return [
+            {
+                "id": str(r.id),
+                "order_id": r.order_id,
+                "decision": r.decision,
+                "amount": float(r.amount),
+                "created_at": r.created_at.isoformat() if r.created_at else None,
+                "decided_at": r.decided_at.isoformat() if r.decided_at else None,
+            }
+            for r in rows
+        ]
 
 
 def record_refund_request(thread_id: str, order_id: str, amount: float | Decimal) -> str:

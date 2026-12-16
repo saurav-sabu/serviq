@@ -9,3 +9,4 @@ nemoguardrails
 langsmith
 langgraph-checkpoint-postgres
 sqlalchemy
+psycopg[binary]
