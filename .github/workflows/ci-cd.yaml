@@ -11,6 +11,7 @@ on:
 
 permissions:
   contents: read
+  packages: write
 
 concurrency:
   group: serviq-deployment
@@ -46,10 +47,10 @@ jobs:
           "
 
   # ==========================================
-  # 2. CONTINUOUS DELIVERY - BUILD AND PUSH ECR
+  # 2. CONTINUOUS DELIVERY - BUILD AND PUSH GHCR
   # ==========================================
 
-  build-and-push-ecr-image:
+  build-and-push-image:
     name: Continuous Delivery
     needs: integration
     runs-on: ubuntu-latest
@@ -59,35 +60,29 @@ jobs:
       - name: Checkout Code
         uses: actions/checkout@v4
 
-      - name: Configure AWS Credentials
-        uses: aws-actions/configure-aws-credentials@v4
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@v3
         with:
-          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
-          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
-          aws-region: ${{ secrets.AWS_REGION }}
-
-      - name: Login to Amazon ECR
-        id: login-ecr
-        uses: aws-actions/amazon-ecr-login@v2
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Build and Push Docker Image
         env:
-          ECR_REGISTRY: ${{ steps.login-ecr.outputs.registry }}
-          ECR_REPOSITORY: ${{ secrets.ECR_REPOSITORY_NAME }}
+          REPO: ${{ github.repository }}
           IMAGE_TAG: ${{ github.sha }}
         run: |
           set -euo pipefail
 
-          test -n "$ECR_REGISTRY"
-          test -n "$ECR_REPOSITORY"
-
-          IMAGE="$ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG"
+          IMAGE="ghcr.io/${REPO,,}:$IMAGE_TAG"
+          LATEST="ghcr.io/${REPO,,}:latest"
 
           echo "Building Docker image..."
-          docker build -t "$IMAGE" .
+          docker build -t "$IMAGE" -t "$LATEST" .
 
-          echo "Pushing image to Amazon ECR..."
+          echo "Pushing image to GitHub Container Registry..."
           docker push "$IMAGE"
+          docker push "$LATEST"
 
           echo "Docker image pushed successfully"
 
@@ -97,7 +92,7 @@ jobs:
 
   continuous-deployment:
     name: Continuous Deployment
-    needs: build-and-push-ecr-image
+    needs: build-and-push-image
 
     runs-on: [self-hosted, linux, x64, serviq-ec2]
     environment: production
@@ -105,52 +100,30 @@ jobs:
     steps:
 
       # ----------------------------------------
-      # AWS AUTHENTICATION
+      # GHCR AUTHENTICATION
       # ----------------------------------------
 
-      - name: Configure AWS Credentials
-        uses: aws-actions/configure-aws-credentials@v4
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@v3
         with:
-          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
-          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
-          aws-region: ${{ secrets.AWS_REGION }}
-
-      - name: Login to Amazon ECR
-        uses: aws-actions/amazon-ecr-login@v2
-
-      # ----------------------------------------
-      # CONSTRUCT DOCKER IMAGE URI
-      # ----------------------------------------
-
-      - name: Construct ECR Image URI
-        id: image
-        env:
-          AWS_REGION: ${{ secrets.AWS_REGION }}
-          ECR_REPOSITORY: ${{ secrets.ECR_REPOSITORY_NAME }}
-          IMAGE_TAG: ${{ github.sha }}
-        run: |
-          set -euo pipefail
-
-          ACCOUNT_ID=$(aws sts get-caller-identity \
-            --query Account \
-            --output text)
-
-          REGISTRY="${ACCOUNT_ID}.dkr.ecr.${AWS_REGION}.amazonaws.com"
-          IMAGE="${REGISTRY}/${ECR_REPOSITORY}:${IMAGE_TAG}"
-
-          echo "image=$IMAGE" >> "$GITHUB_OUTPUT"
-          echo "ECR image URI constructed successfully"
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
 
       # ----------------------------------------
       # PULL IMAGE
       # ----------------------------------------
 
       - name: Pull Docker Image
+        id: image
         env:
-          IMAGE: ${{ steps.image.outputs.image }}
+          REPO: ${{ github.repository }}
+          IMAGE_TAG: ${{ github.sha }}
         run: |
           set -euo pipefail
+          IMAGE="ghcr.io/${REPO,,}:$IMAGE_TAG"
           docker pull "$IMAGE"
+          echo "image=$IMAGE" >> "$GITHUB_OUTPUT"
 
       # ----------------------------------------
       # VALIDATE APPLICATION SECRETS
