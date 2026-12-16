@@ -256,24 +256,26 @@ jobs:
         run: |
           set -euo pipefail
 
-          sleep 15
+          # Poll until Uvicorn finishes lifespan startup (DB + PostgresSaver + policy seeding)
+          for attempt in $(seq 1 18); do
+            if ! docker inspect -f '{{.State.Running}}' serviq | grep -qx true; then
+              echo "::error::Container exited unexpectedly"
+              docker logs --tail 100 serviq
+              exit 1
+            fi
 
-          if ! docker inspect \
-            -f '{{.State.Running}}' \
-            serviq | grep -qx true; then
+            if curl -fsS http://127.0.0.1:8000/api/health > /dev/null 2>&1; then
+              echo "Serviq deployed successfully"
+              exit 0
+            fi
 
-            echo "::error::Container is not running"
-            docker logs --tail 100 serviq
-            exit 1
-          fi
+            echo "Waiting for Serviq health check ($attempt/18)..."
+            sleep 5
+          done
 
-          curl --fail --silent --show-error \
-            --retry 10 \
-            --retry-delay 5 \
-            http://127.0.0.1:8000/api/health \
-            > /dev/null
-
-          echo "Serviq deployed successfully"
+          echo "::error::Serviq failed health check after 90s"
+          docker logs --tail 100 serviq
+          exit 1
 
       # ----------------------------------------
       # CLEANUP
